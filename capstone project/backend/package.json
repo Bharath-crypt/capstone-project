@@ -1,0 +1,23 @@
+{
+  "name": "school-portal-backend",
+  "version": "1.0.0",
+  "description": "School Portal backend with Node.js, Express, PostgreSQL (Aiven), OTP flow",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.15",
+    "pg": "^8.13.1"
+  }
+}
+
+

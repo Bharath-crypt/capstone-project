@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>School Portal</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-student">
+	<div class="container">
+		<header class="header">
+			<img src="./logo.svg" alt="School Logo" class="logo" />
+			<div>
+				<h1>Welcome to <span id="schoolName">School</span> Portal</h1>
+				<p class="tagline">Empowering Teachers and Students for a Brighter Future.</p>
+			</div>
+		</header>
+
+		<div class="role-toggle">
+			<button id="studentTab" class="toggle-btn active">Student Login</button>
+			<button id="teacherTab" class="toggle-btn">Teacher Login</button>
+		</div>
+
+		<main class="card">
+			<form id="loginForm">
+				<div class="input">
+					<span class="icon">📧</span>
+					<input id="identifier" type="text" placeholder="Email or Username" required />
+				</div>
+				<div class="input">
+					<span class="icon">🔒</span>
+					<input id="password" type="password" placeholder="Password" required />
+				</div>
+				<div class="forgot">
+					<a href="#" id="forgotLink">Forgot Password?</a>
+				</div>
+				<button type="submit" class="primary">Login</button>
+				<div id="loginMsg" class="msg"></div>
+			</form>
+		</main>
+
+		<footer class="footer">
+			<a href="#">About Us</a>
+			<a href="#">Contact</a>
+			<a href="#">Privacy Policy</a>
+			<a href="#">Help Center</a>
+		</footer>
+	</div>
+
+	<!-- OTP Modal -->
+	<div id="otpModal" class="modal hidden">
+		<div class="modal-content">
+			<h3>Password Reset</h3>
+			<p>Enter your email/username to receive a 6-digit OTP.</p>
+			<div class="input">
+				<span class="icon">📧</span>
+				<input id="forgotIdentifier" type="text" placeholder="Email or Username" />
+			</div>
+			<button id="sendOtpBtn" class="primary">Send OTP</button>
+
+			<div id="otpSection" class="otp-section hidden">
+				<p>Enter the OTP sent to your email:</p>
+				<div class="input">
+					<span class="icon">🔢</span>
+					<input id="otpInput" type="text" placeholder="6-digit OTP" maxlength="6" />
+				</div>
+				<button id="verifyOtpBtn" class="primary">Verify OTP</button>
+				<button id="resendOtpBtn" class="secondary">Resend OTP</button>
+			</div>
+			<button id="closeModal" class="link">Close</button>
+			<div id="otpMsg" class="msg"></div>
+		</div>
+	</div>
+
+	<script src="./app.js"></script>
+	<script>
+		document.getElementById('schoolName').textContent = (new URLSearchParams(location.search).get('school') || 'School');
+	</script>
+	</body>
+</html>
+
+
